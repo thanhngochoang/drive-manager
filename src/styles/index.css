@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+@import '@fontsource/be-vietnam-pro/latin-500.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import './tokens.css';
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-sidebar: var(--sidebar);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-control: var(--border-control);
+  --color-destructive: var(--destructive);
+  --color-destructive-text: var(--destructive-text);
+  --color-on-destructive: var(--on-destructive);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  /* Nền khi di chuột và nền khi đang chọn, suy ra từ token nên mọi theme đều có */
+  --color-hover: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --color-selected: color-mix(in srgb, var(--primary) 12%, transparent);
+  --color-scrim: rgb(0 0 0 / 0.55);
+
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 2.25rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.22);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  button:not(:disabled),
+  [role='treeitem'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@utility animate-fade {
+  animation: fade-in 150ms ease-out;
+}
+@utility animate-rise {
+  animation: rise-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

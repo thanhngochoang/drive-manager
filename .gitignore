@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+
+# Google OAuth client, không bao giờ commit
+client_secret*.json
+*credentials*.json
+
+# Kết quả graphify
+graphify-out/
+
+# File sinh ra trên máy
+*.tsbuildinfo
+.claude/

@@ -1,0 +1,55 @@
+/* Mỗi theme là một khối biến. Thêm theme: thêm một khối và một mục trong lib/theme.ts. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+  --background: #f8fafc;
+  --card: #ffffff;
+  --sidebar: #ffffff;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --border-control: #64748b;
+  --destructive: #dc2626;
+  --destructive-text: #dc2626;
+  --on-destructive: #ffffff;
+  --warning: #b45309;
+  --success: #15803d;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --primary: #60a5fa;
+  --on-primary: #0f172a;
+  --background: #0b1220;
+  --card: #131c2e;
+  --sidebar: #131c2e;
+  --foreground: #f1f5f9;
+  --muted-foreground: #a3b1c6;
+  --border: #26334a;
+  --border-control: #7c8ca5;
+  --destructive: #f87171;
+  --destructive-text: #f87171;
+  --on-destructive: #0f172a;
+  --warning: #fbbf24;
+  --success: #4ade80;
+}
+
+[data-theme='dracula'] {
+  color-scheme: dark;
+  --primary: #bd93f9;
+  --on-primary: #21222c;
+  --background: #282a36;
+  --card: #313442;
+  --sidebar: #21222c;
+  --foreground: #f8f8f2;
+  --muted-foreground: #b6bbd8;
+  --border: #44475a;
+  --border-control: #8a93bd;
+  --destructive: #ff5555;
+  --destructive-text: #ff7b7b;
+  --on-destructive: #21222c;
+  --warning: #ffb86c;
+  --success: #50fa7b;
+}

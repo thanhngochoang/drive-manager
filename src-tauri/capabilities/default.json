@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Giao diện chỉ gọi được lệnh của app; không có quyền đọc file, shell hay mạng.",
+  "windows": ["main"],
+  "permissions": ["core:app:default", "core:event:default"]
+}
