@@ -10,6 +10,7 @@
 ![Nền tảng](https://img.shields.io/badge/macOS%20%7C%20Windows-3b63e3)
 ![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-b7410e?logo=rust&logoColor=white)
+[![Giấy phép MIT](https://img.shields.io/badge/license-MIT-2e7d32)](LICENSE)
 ![React 19](https://img.shields.io/badge/React-19-20232a?logo=react)
 
 [Tính năng](#tính-năng) · [Bắt đầu](#bắt-đầu) · [Hướng dẫn sử dụng](docs/usage.md) · [Bảo mật](#bảo-mật) · [Đóng góp](#đóng-góp)
@@ -134,3 +135,7 @@ npm run lint && npm test
 ```bash
 cd src-tauri && cargo test --lib
 ```
+
+## Giấy phép
+
+[MIT](LICENSE)

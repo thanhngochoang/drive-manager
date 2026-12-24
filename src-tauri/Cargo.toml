@@ -2,6 +2,7 @@
 name = "drive-manager"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
 description = "Phân tích và dọn dẹp Google Drive"
 
 [lib]
