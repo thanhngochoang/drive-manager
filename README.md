@@ -1,141 +1,123 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128.png" width="96" alt="Biểu tượng Drive Manager">
+<img src="src-tauri/icons/128x128.png" width="96" alt="Drive Manager icon">
 
 # Drive Manager
 
-**Tìm thứ đang chiếm chỗ trong Google Drive và dọn nó, ngay trên máy tính.**
+**Find what is filling up your Google Drive, and clean it up from your desktop.**
 
-[![Build](https://github.com/thanhngochoang/drive-manager/actions/workflows/release.yml/badge.svg)](https://github.com/thanhngochoang/drive-manager/actions/workflows/release.yml)
-![Nền tảng](https://img.shields.io/badge/macOS%20%7C%20Windows-3b63e3)
-![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-b7410e?logo=rust&logoColor=white)
-[![Giấy phép MIT](https://img.shields.io/badge/license-MIT-2e7d32)](LICENSE)
-![React 19](https://img.shields.io/badge/React-19-20232a?logo=react)
+[![Latest release](https://img.shields.io/github/v/release/thanhngochoang/drive-manager?label=download)](https://github.com/thanhngochoang/drive-manager/releases/latest)
+![Platforms](https://img.shields.io/badge/macOS%20%7C%20Windows-3b63e3)
+[![CI](https://github.com/thanhngochoang/drive-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/thanhngochoang/drive-manager/actions/workflows/ci.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-2e7d32)](LICENSE)
 
-[Tính năng](#tính-năng) · [Bắt đầu](#bắt-đầu) · [Hướng dẫn sử dụng](docs/usage.md) · [Bảo mật](#bảo-mật) · [Đóng góp](#đóng-góp)
+[Install](#install) · [Sign in](#sign-in) · [Clean up](#clean-up-your-drive) · [Privacy](#privacy) · [Troubleshooting](#troubleshooting) · [User guide](docs/usage.md)
 
 </div>
 
-![Trang tổng quan: dung lượng đã dùng và những phần có thể dọn](docs/images/overview.jpg)
+![Overview page: storage used and what can be cleaned up](docs/images/overview.jpg)
 
-> *A desktop app (Tauri, Rust, React) that finds large files, duplicates and same-name folders in Google Drive and cleans them up. The interface is in Vietnamese.*
+## What it does
 
-## Tính năng
+- **Shows what takes up space:** large files, large folders and a diagram of your folders.
+- **Finds duplicates:** files with identical content, even when their names differ.
+- **Merges folders with the same name:** the ones you pick, or all of them at once.
+- **Previews before you decide:** images, PSD, PDF, text and video.
+- **Handles everyday work:** search, rename, move, download, and upload whole folders.
+- **Deletes safely:** everything goes to the Google Drive trash first.
 
-- **Phân tích dung lượng:** file nặng, folder nặng, sơ đồ cây thư mục.
-- **File trùng:** so theo nội dung (MD5), chọn bản giữ lại theo từng file hoặc theo cặp folder.
-- **Gộp folder trùng tên:** tự chọn hoặc gộp tất cả, kể cả các folder bên trong.
-- **Xem trước:** ảnh (phóng to được), PSD, PDF, văn bản và video.
-- **Quản lý:** tìm theo tên, đổi tên, di chuyển, tải xuống, tải lên cả folder.
-- **Xoá hàng loạt:** chạy nền, có tiến độ. Mọi thứ vào thùng rác trước.
-- **Quét nhanh:** lần sau mở app chỉ hỏi Google phần đã thay đổi.
-- **Ba theme:** Sáng, Tối, Dracula.
+The app's interface is in Vietnamese. This page gives the Vietnamese labels next to their meaning.
 
-## Ảnh minh hoạ
+## Install
 
-Ảnh chụp với dữ liệu mẫu.
+Download the file for your computer from the [latest release](https://github.com/thanhngochoang/drive-manager/releases/latest):
 
-| File trùng | Folder trùng tên |
-|:---:|:---:|
-| ![Các nhóm file giống hệt nội dung](docs/images/duplicates.jpg) | ![Chọn folder cùng tên để gộp](docs/images/same-name-folders.jpg) |
-| **Sơ đồ folder, theme Tối** | **Tổng quan, theme Dracula** |
-| ![Sơ đồ cây thư mục kèm dung lượng](docs/images/folder-diagram-dark.jpg) | ![Trang tổng quan màu Dracula](docs/images/overview-dracula.jpg) |
-
-<details>
-<summary>Xem folder dạng lưới</summary>
-
-![Folder dạng lưới](docs/images/folder-grid.jpg)
-
-</details>
-
-## Bắt đầu
-
-### Cần có
-
-- [Rust](https://rustup.rs/) bản stable
-- [Node.js](https://nodejs.org/) 24
-- [Công cụ hệ điều hành mà Tauri yêu cầu](https://v2.tauri.app/start/prerequisites/)
-
-### Xem thử giao diện
-
-Dùng dữ liệu mẫu, không cần tài khoản Google:
-
-```bash
-git clone https://github.com/thanhngochoang/drive-manager.git
-cd drive-manager
-npm install
-npm run dev
-```
-
-Mở <http://localhost:1420> trong trình duyệt.
-
-### Chạy với Google Drive
-
-1. [Tạo Google OAuth client](docs/google-oauth.md) và để file `client_secret_*.json` vào thư mục gốc.
-2. Chạy app:
-
-```bash
-npm run tauri dev
-```
-
-Nên thử với một tài khoản Google phụ trước.
-
-## Đóng gói
-
-```bash
-npm run tauri build
-```
-
-Bộ cài nằm trong `src-tauri/target/release/bundle/`: `.dmg` trên macOS, `.exe` trên Windows. Mỗi hệ điều hành phải build trên chính nó, hoặc dùng [workflow có sẵn](.github/workflows/release.yml) để GitHub build cả hai.
-
-Bản build chưa được ký số, nên lần đầu mở có thể bị chặn:
-
-- **macOS:** vào **System Settings → Privacy & Security**, bấm **Open Anyway**.
-- **Windows:** ở cảnh báo SmartScreen, bấm **More info → Run anyway**.
-
-## Bảo mật
-
-- Đăng nhập OAuth 2.0 trên trang của Google, có PKCE. App không bao giờ nhận mật khẩu.
-- Refresh token được mã hoá AES-256-GCM; khoá nằm trong Keychain hoặc Credential Manager.
-- Kết nối tới Google chỉ dùng HTTPS với bộ mã 256-bit.
-- Bản debug (`npm run tauri dev`) lưu nhật ký lỗi và kết quả quét **không mã hoá** (`log.json`, `scan.json`) để dễ kiểm tra. Bản release luôn mã hoá và tự xoá các file này. Token đăng nhập được mã hoá ở cả hai bản.
-- Không có server riêng. Kết quả quét được lưu trên máy, mã hoá AES-256-GCM, và bị xoá khi đăng xuất.
-- Giao diện không bao giờ nhận token và không tự chỉ định được đường dẫn trên máy; bạn chọn file bằng hộp thoại của hệ điều hành.
-
-## Cấu trúc source
-
-| Nơi | Vai trò |
+| Computer | File ending in |
 |---|---|
-| `src/ui` | Control cơ bản, không biết gì về Drive |
-| `src/components` | Ghép từ control, dùng chung nhiều màn hình |
-| `src/features` | Mỗi màn hình một thư mục; không import lẫn nhau |
-| `src/services` | Nơi duy nhất gọi Rust; có bản dữ liệu giả |
-| `src/styles/tokens.css` | Màu của các theme Sáng, Tối, Dracula |
-| `src-tauri/src/analysis` | Phân tích thuần, không gọi mạng |
-| `src-tauri/src/auth`, `drive` | Đăng nhập, mã hoá, Drive API |
-| `src-tauri/src/workspace` | Quét, lưu kết quả, xoá, chuyển, hàng đợi tải, phiên đăng nhập |
-| `src-tauri/src/media` | Trả từng đoạn video cho trình phát |
-| `src-tauri/src/preview` | Đọc PSD, ảnh và văn bản để xem trước |
-| `src-tauri/src/transfer` | Tên file an toàn, đọc thư mục trên máy |
-| `src-tauri/src/commands.rs`, `transfer_commands.rs` | Lớp mỏng nối giao diện với Rust |
+| Mac with an Apple chip (M1 or later) | `macos-apple-silicon.dmg` |
+| Mac with an Intel processor | `macos-intel.dmg` |
+| Windows 10 or 11, 64-bit | `windows-x64-setup.exe` |
 
-`src/types/drive.ts` và `src-tauri/src/dto.rs` mô tả cùng một kiểu dữ liệu; sửa một bên thì sửa cả bên kia.
+Not sure which Mac you have? Open the Apple menu → **About This Mac** and look for **Chip** or **Processor**.
 
-## Đóng góp
+### macOS
 
-Báo lỗi và góp ý tại [Issues](https://github.com/thanhngochoang/drive-manager/issues). Khi báo lỗi, đừng đính kèm token, file `client_secret` hay tên file riêng tư.
+1. Open the `.dmg` file and drag **Drive Manager** into **Applications**.
+2. Open Drive Manager from Applications.
+3. The app is not signed by Apple yet, so macOS may block it the first time. If so, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+4. If macOS asks to use your Keychain, allow it. The app keeps its encryption key there.
 
-Muốn sửa code: fork repo, tạo nhánh, rồi mở pull request. Trước khi gửi, chạy:
+### Windows
 
-```bash
-npm run lint && npm test
-```
+1. Run the `setup.exe` file.
+2. The app is not signed yet, so SmartScreen may show a warning. Click **More info → Run anyway**.
+3. Follow the installer, then open Drive Manager from the Start menu.
 
-```bash
-cd src-tauri && cargo test --lib
-```
+## Sign in
 
-## Giấy phép
+1. Click **Đăng nhập với Google** (Sign in with Google). Your browser opens.
+2. Choose your Google account.
+3. If Google says it hasn't verified the app, click **Advanced**, then the link to continue to Drive Manager.
+4. Allow access to Google Drive, then return to the app.
+
+The app then reads your file list. This can take a few minutes for a large Drive, and it changes nothing. Later starts are much faster.
+
+## Clean up your Drive
+
+| Page | Meaning | What you can do |
+|---|---|---|
+| **Tổng quan** | Overview | See how your storage is used |
+| **File nặng** | Large files | Select files and move them to the trash |
+| **Folder** | Folders | Browse as a list, grid or diagram |
+| **Folder nặng** | Large folders | Find the folders that use the most space |
+| **File trùng** | Duplicates | Remove extra copies, merge same-name folders |
+| **Thùng rác** | Trash | Restore items, or empty the trash |
+
+> [!IMPORTANT]
+> Items in the trash **still use storage**. Space is freed when you empty the trash, or when Google deletes the items after 30 days. Emptying the trash cannot be undone.
+
+| Duplicate files | Folders with the same name |
+|:---:|:---:|
+| ![Groups of files with identical content](docs/images/duplicates.jpg) | ![Choosing same-name folders to merge](docs/images/same-name-folders.jpg) |
+| **Folder diagram, dark theme** | **Overview, Dracula theme** |
+| ![Folder tree with sizes](docs/images/folder-diagram-dark.jpg) | ![Overview page in Dracula colors](docs/images/overview-dracula.jpg) |
+
+The screenshots use sample data. The [user guide](docs/usage.md) covers every feature.
+
+## Privacy
+
+- You sign in on Google's own page. The app never sees your password.
+- The app talks to Google directly. It has no server of its own.
+- Your sign-in and the saved file list are encrypted (AES-256-GCM) on your computer. The key is kept in the macOS Keychain or Windows Credential Manager.
+- Signing out deletes the saved file list.
+
+## Troubleshooting
+
+**Google says "Access blocked".** The app's Google project may still be in testing, where only invited accounts can sign in. [Open an issue](https://github.com/thanhngochoang/drive-manager/issues) to ask about access. Don't post your email address there.
+
+**I have to sign in again every week.** Google does this while the project is in testing.
+
+**I deleted files but my storage didn't change.** Empty the trash on the **Thùng rác** page.
+
+**Some items could not be moved or deleted.** Click your account at the bottom left, then **Nhật ký lỗi…** (Error log) to see why. Often the item belongs to someone else.
+
+**A video won't play.** Your system may not support the format, which is common with MKV and AVI. Download the file and open it in another player.
+
+Something else? [Open an issue](https://github.com/thanhngochoang/drive-manager/issues). Leave out private file names and account details.
+
+## Uninstall
+
+Sign out first: click your account at the bottom left, then **Đăng xuất**.
+
+- **macOS:** move Drive Manager from Applications to the Trash. To remove its settings too, delete `~/Library/Application Support/com.drivemanager.desktop`.
+- **Windows:** open **Settings → Apps → Installed apps** and uninstall Drive Manager.
+
+Your files in Google Drive are not affected. You can also remove the app's access from your [Google Account](https://myaccount.google.com/connections).
+
+## Contributing
+
+To build the app yourself or send a change, see the [development guide](docs/development.md).
+
+## License
 
 [MIT](LICENSE)

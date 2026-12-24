@@ -1,27 +1,27 @@
-# Tạo Google OAuth client
+# Create a Google OAuth client
 
-[← Về README](../README.md)
+[← Development guide](development.md)
 
-App cần một OAuth client của Google để người dùng đăng nhập. Chủ bản build tạo **một lần**; người dùng app không phải làm bước này.
+The app needs a Google OAuth client so that people can sign in. Whoever builds the app does this **once**. People who install a release don't need it.
 
-1. Mở [Google Cloud Console](https://console.cloud.google.com/), tạo project mới.
-2. Vào **APIs & Services → Library**, tìm **Google Drive API**, bấm **Enable**.
-3. Vào **Google Auth Platform**, điền tên app và email. Phần **Audience** chọn **External**.
-4. Trong **Data Access**, thêm quyền `https://www.googleapis.com/auth/drive`.
-5. Trong **Audience → Test users**, thêm email Google sẽ dùng để thử.
-6. Trong **Clients**, tạo client loại **Desktop app**, bấm tải file JSON về.
+1. Open the [Google Cloud Console](https://console.cloud.google.com/) and create a project.
+2. In **APIs & Services → Library**, find **Google Drive API** and click **Enable**.
+3. In **Google Auth Platform**, enter an app name and email. For **Audience**, choose **External**.
+4. In **Data Access**, add the scope `https://www.googleapis.com/auth/drive`.
+5. In **Audience → Test users**, add the Google accounts you will test with.
+6. In **Clients**, create a client of type **Desktop app** and download its JSON file.
 
-Khi app ở trạng thái **Testing**, chỉ các test user đăng nhập được và phải đăng nhập lại sau 7 ngày. Muốn phát hành rộng, bạn cần gửi app cho Google xét duyệt vì quyền `drive` thuộc nhóm hạn chế.
+While the project is in **Testing**, only test users can sign in, and they must sign in again after 7 days. For a wide release, Google has to review the app, because `drive` is a restricted scope.
 
-## Đưa client vào bản build
+## Use the client in a build
 
-Chọn một trong hai cách:
+Do one of the following:
 
-- Để file JSON vừa tải, giữ nguyên tên `client_secret_*.json`, vào thư mục gốc của dự án.
-- Đặt biến môi trường `GOOGLE_CLIENT_ID` và `GOOGLE_CLIENT_SECRET`. Cách này được ưu tiên nếu có cả hai.
+- Put the JSON file in the project root and keep its name, `client_secret_*.json`.
+- Set the environment variables `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. These win if you do both.
 
-`.gitignore` đã chặn file JSON. Đừng commit hay gửi nó cho người khác.
+`.gitignore` already excludes the JSON file. Never commit it or send it to anyone.
 
-## Build trên GitHub Actions
+## Use the client in GitHub Actions
 
-Thêm `GOOGLE_CLIENT_ID` và `GOOGLE_CLIENT_SECRET` vào **Settings → Secrets and variables → Actions → Repository secrets** của repo.
+Add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in **Settings → Secrets and variables → Actions → Repository secrets**.

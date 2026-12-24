@@ -307,7 +307,7 @@ App nhớ các trang đã mở kèm bộ lọc và vị trí cuộn. WebView c�
 - **Rust:** unit test cho phân tích, đường dẫn, cây thư mục (gồm vòng lặp và folder cha bị thiếu) và quy tắc chọn bản giữ lại; test với server giả cho phân trang, thử lại, làm mới token, xoá lỗi một phần, huỷ quét.
 - **Giao diện:** Vitest + Testing Library cho control và luồng chọn, xác nhận, hoàn tác, dùng `mockDriveService`.
 - **Thử tay với Drive thật** cần client OAuth và tài khoản của chủ dự án; nên dùng tài khoản thử trước.
-- **Đóng gói:** `.dmg` cho macOS, bộ cài NSIS `.exe` cho Windows, build bằng GitHub Actions trên từng hệ điều hành. Bản đầu chỉ có chữ ký ad-hoc, chưa có chứng chỉ, nên macOS có thể chặn mở và Windows sẽ cảnh báo; README hướng dẫn cách mở. Muốn người phổ thông cài dễ dàng thì cần ký số trước khi phát hành rộng.
+- **Đóng gói:** `.dmg` cho macOS, bộ cài NSIS `.exe` cho Windows, build bằng GitHub Actions trên từng hệ điều hành. Phát hành bằng tay: chạy workflow Prepare release, merge PR `release/vX.Y.Z`, GitHub tạo bản nháp, người quản lý thử rồi mới công bố. Bản đầu chỉ có chữ ký ad-hoc, chưa có chứng chỉ, nên macOS có thể chặn mở và Windows sẽ cảnh báo; README hướng dẫn cách mở. Muốn người phổ thông cài dễ dàng thì cần ký số trước khi phát hành rộng.
 - Kèm README tiếng Việt: tạo OAuth client từng bước, chạy thử, build.
 
 Hoàn thành khi: test đạt, bản macOS build và mở được, workflow Windows có sẵn. Bản Windows chỉ được coi là đã kiểm chứng khi đã chạy thật trên Windows.

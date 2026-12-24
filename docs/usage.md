@@ -1,33 +1,64 @@
-# Hướng dẫn sử dụng
+# User guide
 
-[← Về README](../README.md)
+[← README](../README.md)
 
-## Xoá hoạt động thế nào
+The app's interface is in Vietnamese. Labels are shown in **bold**, with their meaning in brackets.
 
-- Mọi thao tác xoá đều đưa vào thùng rác; Google tự xoá sau 30 ngày. File trong thùng rác **vẫn chiếm dung lượng**.
-- Chỉ **Dọn sạch thùng rác** là xoá vĩnh viễn, và nó xoá toàn bộ thùng rác My Drive.
-- Trang **File trùng** nhóm được theo **Từng file** hoặc **Cặp folder**. Với cặp folder, bấm **Giữ folder này** để chọn hết bản trùng ở folder kia.
-- App mặc định giữ bản có **tên ngắn nhất**, vì bản sao thường có thêm đuôi như `-001` hoặc `(1)`. Tên dài bằng nhau thì giữ bản sửa gần nhất. Bạn đổi được bằng **Giữ bản này**.
-- File trùng là file giống hệt nội dung (MD5 và kích thước), kể cả khác tên. App hỏi lại Drive ngay trước khi xoá để chắc rằng bản giữ lại vẫn còn và chưa bị sửa.
+## Deleting
 
-## Quét, xem trước, chuyển và tải
+- Everything you delete goes to the trash. Google deletes it for good after 30 days. Items in the trash **still use storage**.
+- Only **Dọn sạch thùng rác** (Empty trash) deletes permanently, and it empties the whole My Drive trash.
+- You can restore items on the **Thùng rác** (Trash) page. A deleted folder is restored as a whole.
 
-- **Quét:** lần đầu đọc toàn bộ bằng nhiều yêu cầu song song. Các lần sau app mở ngay kết quả đã lưu rồi chỉ hỏi Google phần thay đổi. Cần làm lại từ đầu thì chọn **Quét lại toàn bộ** trong menu tài khoản.
-- **Xem trước:** ảnh, PSD/PSB, văn bản; PDF và Google Docs chỉ hiện trang đầu. PSD lưu không có "Maximize Compatibility" chỉ có ảnh thu nhỏ. Màu CMYK là gần đúng.
-- **Thùng rác:** bấm tên file để xem trước, bấm folder đã xoá để xem bên trong. Khôi phục theo cả folder.
-- **Phóng to ảnh:** trong hộp xem trước, dùng nút + và −, chụm hai ngón, Ctrl/Cmd + cuộn hoặc bấm đúp. Kéo ảnh để xem chỗ khác. Khi phóng to, app tải bản tối đa 4096 px từ Google.
-- **Thông tin:** chuột phải → **Thông tin**, hoặc nút trong hộp xem trước: loại, dung lượng, vị trí, ngày tạo/sửa, kích thước ảnh, độ dài và tốc độ bit của video, mã MD5.
-- **Video:** phát bằng trình phát HTML5 có sẵn, tải từng đoạn nên tua được ngay. Định dạng nào hệ điều hành không hỗ trợ (thường là MKV, AVI) thì cần tải về.
-- **Di chuyển:** chuột phải → **Di chuyển…**. Bấm **Folder mới** trong hộp thoại để tạo folder tại chỗ đang mở. Mục trong "Ngoài folder của bạn" cũng chuyển được, nhưng sẽ rời khỏi folder của người khác. Folder trong mục **Máy tính** của Drive (đồng bộ từ máy tính) cũng nằm ở nhóm này; hãy ngắt đồng bộ trên máy đó trước khi chuyển. Nếu Google không cho rút một folder ra, app chuyển các mục của bạn bên trong sang folder cùng tên ở nơi đến (chưa có thì tạo mới), nên bị ngắt giữa chừng thì chuyển lại là tiếp tục được; folder cũ vẫn ở chỗ cũ. 
-- **Gộp folder:** chuột phải vào folder → **Gộp folder trùng tên…**. App gộp folder đó với các folder cùng tên nằm cạnh, và mọi folder cùng tên ở bên trong. Folder có nhiều mục nhất được giữ. File trùng tên và giống hệt nội dung còn một bản, khác nội dung thì giữ cả hai. Folder cũ chỉ vào thùng rác khi Drive xác nhận đã trống.
-- **Gộp folder tự chọn:** tick từ hai folder trở lên, cùng tên hay khác tên, rồi bấm **Gộp**. Chọn folder muốn giữ lại; tên và chỗ nằm theo folder đó.
-- **Gộp mọi folder trùng tên:** trang **File trùng** → **Folder trùng tên** liệt kê các nhóm folder cùng tên trong cùng một folder. Tick nhóm hoặc từng folder rồi bấm **Gộp**, hoặc bấm **Tự gộp tất cả**.
-- **Đổi tên:** chuột phải → **Đổi tên…**. App không cho đặt trùng tên với folder hoặc file khác trong cùng folder.
-- **Xem folder dạng lưới:** trong Folder hoặc Folder nặng, chọn **Lưới** để thấy ảnh thu nhỏ do Google tạo cho ảnh, video, PDF…; file Google không có ảnh thì hiện biểu tượng. Chỉ tải ảnh của các ô đang thấy.
-- **Folder:** đi qua cấu trúc thư mục, xếp theo tên, xem dạng **Danh sách**, **Lưới** hoặc **Sơ đồ** (cây bắt đầu từ folder đang mở). Ô tìm theo tên tìm cả trong folder con, không cần gõ dấu. **Folder nặng** có Danh sách và Lưới, xếp nặng nhất trước.
-- **Sắp xếp trong folder:** theo dung lượng, tên hoặc ngày sửa; mỗi trang nhớ lựa chọn riêng. Xếp theo tên thì so số theo giá trị, nên `ảnh 2` đứng trước `ảnh 10`; folder đứng trước file.
-- **Hàng đợi:** di chuyển, xoá và khôi phục chạy nền lần lượt theo thứ tự bấm. Thanh dưới cùng hiện số mục đã xong trên tổng số (folder xử lý nguyên khối tính là một mục) và các việc đang chờ, bỏ được việc chưa chạy. Còn việc trong hàng đợi thì app không cho đóng cửa sổ hay thoát (kể cả `⌘Q`), và chưa cho dọn sạch thùng rác.
-- **Nhật ký lỗi:** menu tài khoản → **Nhật ký lỗi…** ghi lại các mục không xoá, khôi phục hoặc chuyển được, kèm lý do. Lưu mã hoá trên máy, giữ 500 dòng gần nhất và bị xoá khi đăng xuất.
-- **Tải xuống:** lưu thẳng vào thư mục tải về, mặc định là Downloads. Đổi trong menu tài khoản → **Cài đặt…**. App không ghi đè file có sẵn. Docs, Sheets, Slides được đổi sang Word, Excel, PowerPoint. Mất mạng thì tự tải tiếp. File đang tải, hoặc đã tải vào cùng folder và chưa đổi trên Drive, sẽ không bị tải lần nữa trong lúc app còn mở.
-- **Tải lên:** nút **Tải lên** hoặc kéo thả vào cửa sổ. Folder trùng tên được gộp vào nhau, file giống hệt không tải lại. File trùng tên nhưng khác nội dung thì theo lựa chọn trong hộp tải lên: **Giữ bản mới hơn** (thay nội dung file trên Drive, hoặc không tải nếu bản trên máy cũ hơn) hoặc **Giữ cả hai**. App chỉ gộp với mục của bạn, không thay file của người khác. Đóng app thì các file đang tải dở dừng lại.
-- **Quay lại:** vuốt ngang hai ngón trên touchpad (macOS; mũi tên kéo ra từ mép cửa sổ, đổi màu là nhả tay sẽ chuyển trang, kéo ngược lại để huỷ), nút lùi/tiến trên chuột, `Alt` + `←`/`→`, hoặc `⌘[` và `⌘]` trên macOS.
+## Duplicate files
+
+Open **File trùng** (Duplicates). Files count as duplicates when their content is identical, even with different names. Google Docs, Sheets and Slides can't be compared.
+
+- **Từng file** (By file): one group per file. The copy with the **shortest name** is kept by default, because copies often end in `-001` or `(1)`. If names are equally long, the most recently modified one is kept. Click **Giữ bản này** (Keep this copy) to keep another.
+- **Cặp folder** (Folder pairs): groups duplicates by the two folders they are in. Click **Giữ folder này** (Keep this folder) to select all the copies in the other one.
+- **Folder trùng tên** (Same-name folders): see below.
+
+Right before deleting, the app checks with Google that the copy you keep still exists and hasn't changed.
+
+## Merging folders
+
+- **All same-name folders:** on **File trùng → Folder trùng tên**, tick groups or single folders and click **Gộp** (Merge), or click **Tự gộp tất cả** (Merge all).
+- **One folder:** right-click it and choose **Gộp folder trùng tên…** (Merge same-name folders).
+- **Folders you choose:** select two or more, with the same name or not, click **Gộp**, and pick the one to keep.
+
+Same-name folders inside the merged folders are merged too. The folder with the most items is kept unless you choose another. Files with the same name and content become one; files with the same name but different content are both kept. An old folder goes to the trash only when Google confirms it is empty. A merge can't be undone in the app.
+
+## Browsing
+
+- **Folder** (Folders) shows your folder structure as **Danh sách** (List), **Lưới** (Grid) or **Sơ đồ** (Diagram). Search includes subfolders and ignores accents.
+- **Folder nặng** (Large folders) lists the largest first.
+- Sort by size, name or date. Numbers in names are sorted by value, so `photo 2` comes before `photo 10`.
+- Go back by swiping with two fingers (macOS), with the mouse's back button, `Alt` + `←`, or `⌘[` on macOS.
+
+## Previewing
+
+- Click a file's name to preview images, PSD/PSB, text, PDF and Google Docs (first page only), and video.
+- Zoom images with + and −, a pinch, `Ctrl`/`⌘` + scroll, or a double-click. Drag to move around.
+- PSD files saved without "Maximize Compatibility" show only a small image. CMYK colors are approximate.
+- Right-click → **Thông tin** (Info) shows the type, size, location, dates and more.
+
+## Moving and renaming
+
+- Right-click → **Di chuyển…** (Move). Click **Folder mới** (New folder) to create a folder there.
+- Right-click → **Đổi tên…** (Rename). A name already used in the same folder is refused.
+- **Ngoài folder của bạn** (Outside your folders) holds your items that sit in other people's folders, and folders synced from a computer. You can move them into your own folders, but they then leave the other person's folder. Turn off syncing on that computer first.
+- If Google won't let a folder leave, the app moves your items inside it to a folder of the same name at the destination.
+
+## Downloading and uploading
+
+- Downloads go to your Downloads folder. Change it in the account menu → **Cài đặt…** (Settings). Existing files are never overwritten, and interrupted downloads continue.
+- Docs, Sheets and Slides are converted to Word, Excel and PowerPoint.
+- Upload with **Tải lên** (Upload) or by dragging files into the window. Folders with the same name are merged and identical files are skipped.
+- For a file with the same name but different content, choose **Giữ bản mới hơn** (Keep the newer one) or **Giữ cả hai** (Keep both).
+
+## Background work
+
+- Moving, deleting, restoring and merging run one after another. The bar at the bottom shows progress and what is waiting.
+- The app won't close until this work is finished.
+- **Nhật ký lỗi…** (Error log) in the account menu lists items that failed, with the reason.
+- After the first scan, the app asks Google only for changes. To start over, choose **Quét lại toàn bộ** (Scan everything again) in the account menu.

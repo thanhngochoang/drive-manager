@@ -1,49 +1,92 @@
-name: Build bộ cài
+# Step 2 of a release: merging a release/vX.Y.Z pull request builds the installers
+# and puts them in a draft release. Publishing the draft is done by hand.
+name: Draft release
 
 on:
-  workflow_dispatch:
-  push:
-    tags: ["v*"]
+  pull_request:
+    types: [closed]
+    branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: release-${{ github.event.pull_request.head.ref }}
+
 jobs:
   build:
+    if: >-
+      github.event.pull_request.merged
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && startsWith(github.event.pull_request.head.ref, 'release/v')
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: macos-latest
             target: aarch64-apple-darwin
-            bundles: dmg
+            bundle: dmg
+            file: macos-apple-silicon.dmg
           - os: macos-latest
             target: x86_64-apple-darwin
-            bundles: dmg
+            bundle: dmg
+            file: macos-intel.dmg
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-            bundles: nsis
+            bundle: nsis
+            file: windows-x64-setup.exe
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      BRANCH: ${{ github.event.pull_request.head.ref }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
+      - name: Check that the branch and the app have the same version
+        run: test "$BRANCH" = "release/v$(node -p "require('./package.json').version")"
       - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
       - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: cargo test --lib --locked
-        working-directory: src-tauri
-      - run: npm run tauri build -- --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+      - run: npm run tauri build -- --target ${{ matrix.target }} --bundles ${{ matrix.bundle }}
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-      - uses: actions/upload-artifact@v4
+      - name: Name the installer
+        run: |
+          mkdir installer
+          cp src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.bundle }}/*.${{ matrix.bundle == 'dmg' && 'dmg' || 'exe' }} "installer/Drive-Manager_${BRANCH#release/v}_${{ matrix.file }}"
+      - uses: actions/upload-artifact@v7
         with:
-          name: drive-manager-${{ matrix.target }}
+          name: ${{ matrix.target }}
+          path: installer/*
           if-no-files-found: error
-          path: |
-            src-tauri/target/${{ matrix.target }}/release/bundle/dmg/*.dmg
-            src-tauri/target/${{ matrix.target }}/release/bundle/nsis/*.exe
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.event.pull_request.head.ref }}
+      COMMIT: ${{ github.event.pull_request.merge_commit_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+      - uses: actions/download-artifact@v8
+        with:
+          path: installers
+          merge-multiple: true
+      - name: Create the draft release
+        run: |
+          TAG="${BRANCH#release/}"
+          node scripts/release-notes.mjs "${TAG#v}" > notes.md
+          (cd installers && sha256sum -- * > ../SHA256SUMS.txt)
+          gh release create "$TAG" --draft --target "$COMMIT" --title "Drive Manager ${TAG#v}" --notes-file notes.md installers/* SHA256SUMS.txt

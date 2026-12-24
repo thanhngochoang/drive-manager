@@ -1,0 +1,47 @@
+# Step 1 of a release, started by hand: Actions → Prepare release → Run workflow.
+# It pushes a release/vX.Y.Z branch. Open a pull request from it; merging that runs release.yml.
+name: Prepare release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, for example 1.2.3
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  branch:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Set the version
+        run: node scripts/prepare-release.mjs "$VERSION"
+      - name: Check that there are release notes
+        run: node scripts/release-notes.mjs "$VERSION"
+      - name: Check that the version is new
+        run: |
+          if gh release view "v$VERSION" > /dev/null 2>&1; then echo "::error::Release v$VERSION already exists"; exit 1; fi
+          if git ls-remote --exit-code origin "refs/heads/release/v$VERSION" "refs/tags/v$VERSION"; then
+            echo "::error::Branch release/v$VERSION or tag v$VERSION already exists"; exit 1
+          fi
+      - name: Push the release branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "release/v$VERSION"
+          git commit -am "Release v$VERSION"
+          git push origin "release/v$VERSION"
+          echo "### [Open the pull request](https://github.com/$GITHUB_REPOSITORY/compare/main...release/v$VERSION?expand=1&title=Release%20v$VERSION)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Merging it builds the installers and creates a draft release." >> "$GITHUB_STEP_SUMMARY"
